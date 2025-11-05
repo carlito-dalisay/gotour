@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 func Sqrt(x float64) float64 {
@@ -174,6 +175,108 @@ func sliceWithMake() {
 	printSlice(d)
 }
 
+var BOARD [][]string = [][]string{
+	{"_", "_", "_"},
+	{"_", "_", "_"},
+	{"_", "_", "_"},
+}
+var xCounter int = 0
+var oCounter int = 0
+
+func scanRows() {
+	for i := range len(BOARD) {
+		for j := range len(BOARD[i]) {
+			switch BOARD[i][j] {
+			case "X":
+				xCounter++
+			case "O":
+				oCounter++
+			}
+		}
+		checkForWin()
+	}
+}
+
+func scanCols() {
+	for i := range len(BOARD) {
+		for j := range len(BOARD[i]) {
+			switch BOARD[j][i] {
+			case "X":
+				xCounter++
+			case "O":
+				oCounter++
+			}
+		}
+		checkForWin()
+	}
+}
+
+func scanLeftDiagonal() {
+	for i := range len(BOARD) {
+		switch BOARD[i][i] {
+		case "X":
+			xCounter++
+		case "O":
+			oCounter++
+		}
+	}
+	checkForWin()
+}
+
+func scanRightDiagonal() {
+	boardLen := len(BOARD)
+	for i := range boardLen {
+		switch BOARD[i][(boardLen-1)-i] {
+		case "X":
+			xCounter++
+		case "O":
+			oCounter++
+		}
+	}
+	checkForWin()
+}
+
+func checkForWin() {
+	if xCounter == 3 {
+		fmt.Println("\nX won!")
+	} else if oCounter == 3 {
+		fmt.Println("\nO won!")
+	}
+	xCounter = 0
+	oCounter = 0
+}
+
+func play() {
+	BOARD[0][0] = "X"
+	// BOARD[0][1] = "X"
+	// BOARD[0][2] = "X"
+	// BOARD[1][0] = "X"
+	BOARD[1][1] = "X"
+	// BOARD[1][2] = "X"
+	// BOARD[2][0] = "X"
+	// BOARD[2][1] = "X"
+	BOARD[2][2] = "X"
+
+	// BOARD[0][0] = "O"
+	BOARD[0][1] = "O"
+	// BOARD[0][2] = "O"
+	BOARD[1][0] = "O"
+	// BOARD[1][1] = "O"
+	// BOARD[1][2] = "O"
+	// BOARD[2][0] = "O"
+	BOARD[2][1] = "O"
+	// BOARD[2][2] = "O"
+
+	//display board
+	for i := range len(BOARD) {
+		fmt.Printf("%s\n", strings.Join(BOARD[i], " "))
+	}
+	scanRows()
+	scanCols()
+	scanLeftDiagonal()
+	scanRightDiagonal()
+}
+
 func main() {
 	// forLoop()
 	// pointer()
@@ -185,5 +288,6 @@ func main() {
 	// sliceLiterals()
 	// sliceDefaults()
 	// sliceLengthAndCapacity()
-	sliceWithMake()
+	// sliceWithMake()
+	play()
 }

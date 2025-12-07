@@ -277,6 +277,37 @@ func play() {
 	scanRightDiagonal()
 }
 
+func appendToSlice() {
+	slice := make([]int, 10)
+	
+	printSlice(slice)
+
+	slice = append(slice, 11, 12, 13)
+
+	printSlice(slice)
+}
+
+func deferEx() {
+	defer fmt.Println("This should print last.")
+
+	fmt.Println("This should print first.")
+}
+
+func stackDefers() {
+	// LIFO
+	for i := range 10 {
+		defer fmt.Println(i) // 0, 1, 2...
+	}
+}
+
+func rangeSample() {
+	pow := []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+
+	for i, v := range pow {
+		fmt.Printf("2**%d = %d\n", i, v)
+	}
+}
+
 func main() {
 	// forLoop()
 	// pointer()
@@ -289,5 +320,9 @@ func main() {
 	// sliceDefaults()
 	// sliceLengthAndCapacity()
 	// sliceWithMake()
-	play()
+	// play()
+	// appendToSlice()
+	// deferEx()
+	// stackDefers()
+	// rangeSample()
 }
